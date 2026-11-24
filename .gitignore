@@ -1,2 +1,27 @@
 /vub-ml-project-2026-27-animal-classification.zip
 /vub-ml-project-2026-27-animal-classification.zip.kaggle-partial
+
+# Dataset
+data/raw/
+
+# Precomputed and extracted features
+data/features/
+starterskit/features/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Generated results
+results/
+
+# Kaggle submissions
+submissions/
+
+.venv/
+__pycache__/
+.ipynb_checkpoints/
