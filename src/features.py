@@ -1,8 +1,12 @@
-import tqdm
+"""Features extraction functions provided in the starter kit."""
+
 import sys
-import cv2
 import collections
+
+import tqdm
+import cv2
 import numpy as np
+
 
 ImageFeatures = collections.namedtuple(
     'ImageFeatures', 

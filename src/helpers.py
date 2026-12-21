@@ -1,10 +1,14 @@
+"""Helper functions provided in the starter kit: image paths, BoVW encoding and submission files."""
+
 import os
-import numpy as np
 import glob
 import time
 import csv
-from sklearn.cluster import MiniBatchKMeans
+
+import numpy as np
 import pandas as pd
+from sklearn.cluster import MiniBatchKMeans
+
 
 def getImgPaths(data_folder):
     """Returns filepaths of all files contained in the given folder as strings."""

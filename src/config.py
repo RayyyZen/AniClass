@@ -3,6 +3,7 @@ The paths are relative to the notebooks/ folder, from which the notebooks are ru
 
 import os
 
+
 # Full data path
 DATA_PATH = os.path.join("..", "data")
 
