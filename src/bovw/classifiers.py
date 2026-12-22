@@ -8,9 +8,9 @@ from sklearn.metrics import accuracy_score, log_loss, recall_score
 from sklearn.model_selection import ParameterGrid, StratifiedKFold, train_test_split
 
 from src import config
-from src.bovw import fit_and_encode, hellinger
-from src.caching import cached
-from src.submission import write_submission
+from src.bovw.vocabulary import fit_and_encode, hellinger
+from src.utils.caching import cached
+from src.utils.submission import submission_exists, write_submission
 
 
 def hyperparameters_scores(X_train, y_train, labels, descriptors, codebook_range, classifiers, transform=None, fractions=[1.0], pca_components=[None]):
@@ -201,6 +201,10 @@ def display_final_classifier_test_score(X_train, y_train, X_test, y_test, labels
 def submit_final_classifier_score(path, X_full, y_full, X_submit, labels, best_descriptor, best_codebook_size, model):
     """Trains the final classifier on all the labelled images and writes its predictions
     on the submission images in submissions/path."""
+
+    if submission_exists(path):
+        print(f"{path} already exists: nothing to predict.")
+        return
     
     model, X_encoded_submit = get_trained_final_classifier(X_full, y_full, X_submit, best_descriptor, best_codebook_size, model)
 

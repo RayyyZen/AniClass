@@ -5,7 +5,8 @@ import glob
 
 import numpy as np
 
-from src import helpers, config
+from src import config
+from src.starter_kit import helpers
 
 
 def load_image_paths():

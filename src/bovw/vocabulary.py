@@ -3,7 +3,8 @@
 import numpy as np
 from sklearn.cluster import MiniBatchKMeans
 
-from src import config, helpers
+from src import config
+from src.starter_kit import helpers
 
 
 def stack_descriptors(images_features):

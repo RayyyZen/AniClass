@@ -2,7 +2,7 @@
 
 import cv2
 
-from src.features import extractShiTomasiCorners
+from src.starter_kit.features import extractShiTomasiCorners
 
 
 def read_image_rgb(path):

@@ -2,7 +2,14 @@
 
 import os
 
-from src import config, helpers
+from src import config
+from src.starter_kit import helpers
+
+
+def submission_exists(file_name):
+    """Whether the submission file submissions/file_name already exists."""
+    
+    return os.path.exists(os.path.join(config.SUBMISSIONS_PATH, file_name))
 
 
 def write_submission(file_name, probabilities, class_names):

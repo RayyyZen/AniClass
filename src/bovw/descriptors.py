@@ -4,7 +4,8 @@ import sys
 import os
 import pickle
 
-from src import config, features
+from src import config
+from src.starter_kit import features
 
 
 # The .pkl files were saved when this module was called `features`: pickle looks for

@@ -1,13 +1,16 @@
 """Plots shared by the notebooks."""
 
+import math
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib.colors import to_hex
 from matplotlib.patches import Patch
+from PIL import Image
 from sklearn.metrics import ConfusionMatrixDisplay, top_k_accuracy_score
 
-from src.images import read_image_rgb
+from src.utils.images import read_image_rgb
 
 
 def plot_class_grid(train_paths, class_names, number_of_images=5, figsize=(12, 18), image_fn=read_image_rgb):
@@ -169,6 +172,21 @@ def plot_voting_weights(df):
     plt.show()
 
 
+def plot_epochs_scores(scores):
+    """Train and validation log loss according to the number of epochs."""
+    
+    scores_df = pd.DataFrame(scores).sort_values(["epoch"])
+
+    plt.figure(figsize=(16, 9))
+    plt.plot(scores_df["epoch"], scores_df["train_log_loss"], "o--", label="Train")
+    plt.plot(scores_df["epoch"], scores_df["val_log_loss"], "o-", label="Validation")
+    plt.xlabel("Epoch")
+    plt.ylabel("Log Loss")
+    plt.legend()
+    plt.grid(alpha=0.3)
+    plt.show()
+
+
 def display_confusion_matrix(y_test, class_names, y_pred):
     """Confusion matrix normalized by true class (each row sums to 1)."""
     
@@ -184,3 +202,30 @@ def display_top_3_accuracy_score(y_test, y_proba):
     """Prints the proportion of images whose true class is among the 3 most probable ones."""
     
     print(top_k_accuracy_score(y_test, y_proba, k=3))
+
+
+def display_wrong_predictions(wrong_predictions, class_names):
+    """Displays the misclassified images, with their true class, the predicted class and its probability."""
+    
+    n = math.ceil(math.sqrt(len(wrong_predictions)))
+
+    fig, axes = plt.subplots(n, n, figsize=(18, 9))
+
+    # np.array(axes).flatten() the np.array() is to avoid a bug when we have only one subplot because matplotlib returns then only one axe rather than an array of one axe
+    for ax in np.array(axes).flatten():
+        ax.axis("off")
+
+    for ax, wrong_prediction in zip(np.array(axes).flatten(), wrong_predictions):
+
+        true_label = class_names[wrong_prediction["label"]]
+        prediction = class_names[wrong_prediction["prediction"]]
+        probability = wrong_prediction["probabilities"][wrong_prediction["prediction"]]
+
+        ax.set_title(f"True : {true_label} | Pred : {prediction} | Prob : {probability:.2f}")
+
+        img = Image.open(wrong_prediction["path"]).convert("RGB")
+        ax.imshow(img)
+
+    # To avoid overlap between titles and images
+    plt.tight_layout()
+    plt.show()
